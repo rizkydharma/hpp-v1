@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --primary: #6c63ff;
+  --secondary: #ff6584;
+  --bg-gradient: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+  --card-bg: rgba(255, 255, 255, 0.25);
+  --text: #333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  color: var(--text);
+}
+
+.container {
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.2em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  color: #f8f9fd;
+  margin-bottom: 1.5em;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.5em;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5em;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 1em;
+}
+
+.input-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4em;
+  display: block;
+  color: white;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 0.7em;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.85);
+  transition: all 0.3s ease;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 1em;
+  flex-wrap: nowrap;
+}
+
+.row .input-group.small {
+  flex: 1;
+  min-width: 120px;
+}
+
+.input-group.flex {
+  display: flex;
+  gap: 6px;
+}
+
+.input-group.flex input {
+  flex: 2;
+}
+
+.input-group.flex select {
+  flex: 1;
+}
+
+.btn {
+  padding: 0.8em 1.2em;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+}
+
+.btn:hover {
+  background: #5848d5;
+  transform: translateY(-2px);
+}
+
+.btn-remove {
+  background: var(--secondary);
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 0.6em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-remove:hover {
+  background: #d84c67;
+}
+
+.btn-edit {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.6em;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: auto;
+  transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+  background: #3e9142;
+}
+
+.result h2 {
+  margin-bottom: 1em;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.result ul {
+  text-align: left;
+  margin: 0 auto 1em;
+  padding-left: 20px;
+  max-width: 400px;
+  color: white;
+}
+
+footer {
+  font-size: 0.8rem;
+  color: #f1f1f1;
+  margin-top: 1em;
+}
+
+.heart {
+  color: var(--secondary);
+  animation: pulse 1.5s infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.fade-in {
+  animation: fade 1s ease-in;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsif untuk layar kecil (HP) */
+@media (max-width: 600px) {
+  /* Top-align content so page doesn't take full viewport height */
+  body {
+    min-height: auto;       /* don't force full viewport height */
+    align-items: flex-start; /* start from top */
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  /* container padding to avoid touching screen edges */
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* make card more compact */
+  .card {
+    padding: 1em;          /* reduce vertical padding */
+    border-radius: 14px;
+    margin-bottom: 0.9em;
+  }
+
+  .title {
+    font-size: 1.6rem;
+    margin-bottom: 0.15em;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 0.6em;  /* tighten spacing between rows */
+  }
+
+  .row .input-group.small,
+  .input-group.flex {
+    width: 100%;
+  }
+
+  .input-group.flex {
+    flex-direction: column;
+  }
+
+  .input-group.flex input,
+  .input-group.flex select {
+    flex: unset;
+    width: 100%;
+    padding: 0.6em;        /* slightly smaller inputs */
+  }
+
+  .btn, .btn-remove, .btn-edit {
+    padding: 0.6em 0.9em;  /* slightly smaller buttons */
+  }
+
+  .btn-remove {
+    align-self: flex-end;
+    margin-top: 8px;
+  }
+
+  .result ul { max-width: 100%; padding-left: 16px; }
+}
+
+/* Mode compact (row lama) */
+
+/* Consolidated compact rules. These make the compact row shrink-to-fit
+   so width/height follow the text content. A specific override for
+   #bahanList > div.row.compact ensures mobile rows show their content. */
+.row.compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 4px 8px;
+  margin: 4px 0;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: #fff;
+  box-sizing: border-box;
+  width: auto;          /* shrink-to-fit */
+  max-width: 100%;
+  min-height: unset;
+  overflow: visible;    /* allow content to define height */
+  vertical-align: middle;
+}
+
+.row.compact .summary {
+  flex: 0 1 auto;       /* don't force full flex expansion */
+  text-align: left;
+  white-space: normal;  /* allow wrapping */
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 0.9rem;
+  margin-right: 8px;
+}
+
+/* hide form controls that are not needed in compact view */
+.row.compact input,
+.row.compact select,
+.row.compact .btn-remove {
+  display: none !important;
+}
+
+.row.compact .btn-edit {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  line-height: 1;
+  border-radius: 6px;
+  min-width: 36px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #4caf50;
+  color: #fff;
+}
+
+.row.compact .btn-edit:hover {
+  background: #3d8b40;
+}
+
+/* Specific override for #bahanList compact rows so mobile rows reveal all content */
+#bahanList > div.row.compact {
+  align-items: flex-start; /* allow height to follow multi-line content */
+  padding: 3px 6px;
+  gap: 6px;
+  width: auto;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .row.compact {
+    /* keep shrink-to-fit behavior on small screens */
+    display: inline-flex;
+    padding: 3px 6px;
+    gap: 6px;
+    font-size: 0.82rem;
+    align-items: flex-start; /* let text wrap and increase height as needed */
+  }
+
+  .row.compact .summary { font-size: 0.88rem; white-space: normal; }
+
+  /* ensure bahanList compact rows don't clip their content */
+  #bahanList > div.row.compact { width: auto; padding: 3px 6px; overflow: visible; }
+
+  /* in very small screens allow normal .row to wrap so it won't push compact content */
+  .row { flex-wrap: wrap; }
+}
+
+/* Hide specific child slots inside compact rows that typically hold no visible content
+   (adjust indices if your DOM has different ordering). Also auto-hide empty child nodes. */
+#bahanList > div.row.compact > div:nth-child(2),
+#bahanList > div.row.compact > div:nth-child(3),
+#bahanList > div.row.compact > div:nth-child(4),
+#bahanList > div.row.compact > div:nth-child(5) {
+  display: none !important;
+}
+
+/* Auto-hide truly empty child elements (no children/text) to avoid wasted space */
+#bahanList > div.row.compact > div:empty {
+  display: none !important;
+}
